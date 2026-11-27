@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posti studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Posti studio</a>
+  <nav id="nav" hidden>
+    <button data-vista="prenota">Prenota</button>
+    <button data-vista="mie">Le mie prenotazioni</button>
+    <span id="chi"></span><button id="esci">Esci</button>
+  </nav>
+</header>
+<main>
+  <p id="msg" role="status"></p>
+
+  <section id="v-login" class="hero">
+    <div>
+      <h1>Un posto per studiare, senza girare per le sale.</h1>
+      <p>Scegli la biblioteca, guarda quali tavoli sono liberi nell'orario che ti serve e prenota da casa.</p>
+      <div class="accesso">
+        <p id="g-login" hidden><a class="btn" href="/login/google">Accedi con l'account universitario</a></p>
+        <p id="prova" hidden>Accesso di prova (solo sviluppo): <select id="utente"></select> <button id="entra">Entra</button></p>
+      </div>
+    </div>
+    <div class="pianta" aria-hidden="true">
+      <div class="t libero"><b>T1</b>4 posti liberi</div>
+      <div class="t parziale"><b>T2</b>2 posti liberi</div>
+      <div class="t pieno"><b>T3</b>pieno</div>
+      <div class="t libero wide"><b>Saletta S1</b>8 posti, per gruppi</div>
+      <div class="t parziale"><b>T4</b>1 posto libero</div>
+    </div>
+    <ol class="passi">
+      <li>Scegli dipartimento e biblioteca</li>
+      <li>Imposta giorno e orario</li>
+      <li>Prenota il tavolo libero</li>
+    </ol>
+  </section>
+
+  <section id="v-prenota" hidden>
+    <h2>Prenota un posto</h2>
+    <div class="filtri">
+      <label>Dipartimento <select id="dip"></select></label>
+      <label>Biblioteca <select id="bib"></select></label>
+      <label>Giorno <input type="date" id="giorno"></label>
+      <label>Dalle <input type="time" id="dalle"></label>
+      <label>Alle <input type="time" id="alle"></label>
+      <button id="cerca">Aggiorna</button>
+    </div>
+    <p id="orari"></p>
+    <div id="mappa"></div>
+    <p class="leg">Verde: posti liberi. Giallo: in parte occupato. Rosa: pieno.</p>
+    <div id="conferma" hidden><span id="riepilogo"></span> <button id="prenota">Prenota 1 posto</button></div>
+  </section>
+
+  <section id="v-mie" hidden>
+    <h2>Le mie prenotazioni</h2>
+    <ul id="lista"></ul>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
