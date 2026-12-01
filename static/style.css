@@ -53,3 +53,9 @@ h2 { font-size: 1.7rem; letter-spacing: -.01em; margin: 1.2rem 0 .5rem; }
 #lista { list-style: none; padding: 0; }
 #lista li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem .2rem; border-bottom: 2px solid var(--line); }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+.sec { background: transparent; color: var(--rosa-s); border-color: var(--rosa-s); }
+.sec:hover { background: var(--rosa); color: var(--rosa-s); border-color: var(--rosa-s); }
+#a-spazi { list-style: none; padding: 0; }
+#a-spazi li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem .2rem; border-bottom: 2px solid var(--line); }
+#a-spazi li div { display: flex; gap: .5rem; }
+#csv-esito { white-space: pre-wrap; color: var(--muted); }

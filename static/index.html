@@ -15,6 +15,7 @@
   <nav id="nav" hidden>
     <button data-vista="prenota">Prenota</button>
     <button data-vista="mie">Le mie prenotazioni</button>
+    <button data-vista="admin" hidden>Gestione</button>
     <span id="chi"></span><button id="esci">Esci</button>
   </nav>
 </header>
@@ -55,6 +56,7 @@
       <button id="cerca">Aggiorna</button>
     </div>
     <p id="orari"></p>
+    <p id="live" class="leg"></p>
     <div id="mappa"></div>
     <p class="leg">Verde: posti liberi. Giallo: in parte occupato. Rosa: pieno.</p>
     <div id="conferma" hidden><span id="riepilogo"></span> <button id="prenota">Prenota 1 posto</button></div>
@@ -63,6 +65,36 @@
   <section id="v-mie" hidden>
     <h2>Le mie prenotazioni</h2>
     <ul id="lista"></ul>
+  </section>
+  <section id="v-admin" hidden>
+    <h2>Gestione biblioteche</h2>
+    <div class="filtri">
+      <label>Biblioteca <select id="a-bib"></select></label>
+      <label>Nome <input id="a-nome"></label>
+      <label>Dipartimento <input id="a-dip"></label>
+      <label>Indirizzo <input id="a-ind"></label>
+      <label>Apertura <input type="time" id="a-ap"></label>
+      <label>Chiusura <input type="time" id="a-ch"></label>
+      <button id="a-salva-bib">Salva biblioteca</button>
+      <button id="a-elimina-bib" class="sec">Elimina</button>
+    </div>
+    <div id="a-spazi-box" hidden>
+      <h2>Tavoli e salette</h2>
+      <ul id="a-spazi"></ul>
+      <div class="filtri">
+        <label>Codice <input id="s-cod" size="6"></label>
+        <label>Tipo <select id="s-tipo"><option value="tavolo">Tavolo</option><option value="saletta">Saletta</option></select></label>
+        <label>Posti <input type="number" id="s-cap" min="1" max="50"></label>
+        <label>Colonna <input type="number" id="s-x" min="0" max="9"></label>
+        <label>Riga <input type="number" id="s-y" min="0" max="9"></label>
+        <button id="s-salva">Salva spazio</button>
+        <button id="s-nuovo" class="sec">Nuovo</button>
+      </div>
+    </div>
+    <h2>Importa da file</h2>
+    <p>File CSV con le colonne: biblioteca, dipartimento, indirizzo, apertura, chiusura, codice, tipo, capienza, pos_x, pos_y.</p>
+    <input type="file" id="csv" accept=".csv"> <button id="csv-invia">Importa</button>
+    <pre id="csv-esito"></pre>
   </section>
 </main>
 <script src="/static/app.js"></script>

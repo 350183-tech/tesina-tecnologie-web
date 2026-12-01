@@ -9,11 +9,17 @@ Scelte da saper motivare all'orale:
 - L'identità dell'utente è provvisoria (header X-Utente-Id): verrà sostituita dal
   login OAuth2 in uno step successivo.
 """
+import csv
+import io
 import os
+import queue
+import re
+import secrets
 import sqlite3
+import threading
 from datetime import datetime, timedelta
 
-from flask import Flask, g, jsonify, redirect, request, send_from_directory, session, url_for
+from flask import Flask, Response, g, jsonify, redirect, request, send_from_directory, session, url_for
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("TESINA_DB", os.path.join(BASE_DIR, "tesina.db"))
@@ -162,6 +168,48 @@ def utente_corrente(db):
 
 
 # --------------------------------------------------------------------------- API
+# ------------------------------------------------ aggiornamenti in tempo reale (SSE)
+# Per ogni biblioteca teniamo l'elenco delle code dei browser collegati. Quando una
+# prenotazione cambia, mettiamo un messaggio nella coda di ciascuno. Funziona con UN solo
+# processo del server: con più processi servirebbe un canale condiviso (es. Redis).
+ascoltatori = {}   # biblioteca_id -> [queue.Queue, ...]
+lock_ascoltatori = threading.Lock()
+
+
+def avvisa(biblioteca_id):
+    with lock_ascoltatori:
+        for coda in ascoltatori.get(biblioteca_id, []):
+            coda.put("aggiornamento")
+
+
+def notifica_biblioteca(db, spazio_id):
+    riga = db.execute("SELECT biblioteca_id FROM spazi WHERE id = ?", (spazio_id,)).fetchone()
+    if riga:
+        avvisa(riga["biblioteca_id"])
+
+
+@app.get("/api/biblioteche/<int:bid>/eventi")
+def eventi(bid):
+    """Server-Sent Events: il browser tiene aperta questa richiesta e riceve i messaggi man mano."""
+    def flusso():
+        coda = queue.Queue()
+        with lock_ascoltatori:
+            ascoltatori.setdefault(bid, []).append(coda)
+        try:
+            yield "retry: 3000\n\n"            # se la connessione cade, il browser riprova dopo 3 s
+            while True:
+                try:
+                    coda.get(timeout=20)
+                    yield "data: aggiornamento\n\n"
+                except queue.Empty:
+                    yield ": ping\n\n"          # commento SSE: tiene viva la connessione
+        finally:                                  # eseguito quando il browser chiude la pagina
+            with lock_ascoltatori:
+                ascoltatori[bid].remove(coda)
+    return Response(flusso(), mimetype="text/event-stream",
+                    headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 @app.get("/api/biblioteche")
 def lista_biblioteche():
     return jsonify(rows(get_db().execute("SELECT * FROM biblioteche ORDER BY nome")))
@@ -261,6 +309,7 @@ def crea_prenotazione():
     except Exception:
         db.execute("ROLLBACK")
         raise
+    notifica_biblioteca(db, spazio["id"])   # avvisa i browser che guardano questa biblioteca
     return jsonify({"id": cur.lastrowid}), 201
 
 
@@ -363,7 +412,169 @@ def annulla_prenotazione(pid):
     if p["stato"] != "attiva":
         raise RegolaViolata("si può annullare solo una prenotazione non ancora iniziata")
     db.execute("UPDATE prenotazioni SET stato = 'annullata' WHERE id = ?", (pid,))
+    notifica_biblioteca(db, p["spazio_id"])
     return jsonify({"ok": True})
+
+
+# ------------------------------------------------------- gestione (solo amministratori)
+ORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def richiedi_admin(db):
+    """Il controllo del ruolo sta SUL SERVER: nascondere il pulsante nel browser non protegge nulla."""
+    u = utente_corrente(db)
+    if u["ruolo"] != "admin":
+        raise RegolaViolata("solo gli amministratori possono farlo", 403)
+    return u
+
+
+def dati_biblioteca(d):
+    nome, dip = (d.get("nome") or "").strip(), (d.get("dipartimento") or "").strip()
+    ap, ch = d.get("apertura") or "08:00", d.get("chiusura") or "22:00"
+    if not nome or not dip:
+        raise RegolaViolata("nome e dipartimento sono obbligatori", 400)
+    if not (ORA.match(ap) and ORA.match(ch) and ap < ch):
+        raise RegolaViolata("orari non validi: formato HH:MM, apertura prima della chiusura", 400)
+    return nome, dip, (d.get("indirizzo") or "").strip(), ap, ch
+
+
+def intero_o_none(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def dati_spazio(d):
+    codice, cap = (d.get("codice") or "").strip(), intero_o_none(d.get("capienza")) or 0
+    if not codice or d.get("tipo") not in ("tavolo", "saletta") or cap < 1:
+        raise RegolaViolata("servono codice, tipo (tavolo o saletta) e capienza maggiore di 0", 400)
+    return codice, d["tipo"], cap, intero_o_none(d.get("pos_x")), intero_o_none(d.get("pos_y"))
+
+
+def prenotazioni_future(db, condizione, valore):
+    """Prenotazioni non concluse. 'condizione' è una costante scritta nel codice, mai input dell'utente."""
+    return db.execute(
+        "SELECT COUNT(*) FROM prenotazioni p JOIN spazi s ON s.id = p.spazio_id WHERE " + condizione +
+        " AND p.stato IN ('attiva', 'in_corso') AND p.fine > ?", (valore, formato(datetime.now()))).fetchone()[0]
+
+
+@app.post("/api/biblioteche")
+def crea_biblioteca():
+    db = get_db(); richiedi_admin(db)
+    cur = db.execute("INSERT INTO biblioteche (nome, dipartimento, indirizzo, apertura, chiusura)"
+                     " VALUES (?, ?, ?, ?, ?)", dati_biblioteca(request.get_json(silent=True) or {}))
+    return jsonify({"id": cur.lastrowid}), 201
+
+
+@app.put("/api/biblioteche/<int:bid>")
+def modifica_biblioteca(bid):
+    db = get_db(); richiedi_admin(db)
+    cur = db.execute("UPDATE biblioteche SET nome = ?, dipartimento = ?, indirizzo = ?, apertura = ?, chiusura = ?"
+                     " WHERE id = ?", (*dati_biblioteca(request.get_json(silent=True) or {}), bid))
+    if not cur.rowcount:
+        raise RegolaViolata("biblioteca non trovata", 404)
+    avvisa(bid)
+    return jsonify({"ok": True})
+
+
+@app.delete("/api/biblioteche/<int:bid>")
+def elimina_biblioteca(bid):
+    db = get_db(); richiedi_admin(db)
+    if prenotazioni_future(db, "s.biblioteca_id = ?", bid):
+        raise RegolaViolata("ci sono prenotazioni attive: annullale prima di eliminare", 409)
+    if not db.execute("DELETE FROM biblioteche WHERE id = ?", (bid,)).rowcount:
+        raise RegolaViolata("biblioteca non trovata", 404)
+    return jsonify({"ok": True})
+
+
+@app.post("/api/spazi")
+def crea_spazio():
+    db = get_db(); richiedi_admin(db)
+    d = request.get_json(silent=True) or {}
+    try:
+        cur = db.execute("INSERT INTO spazi (biblioteca_id, codice, tipo, capienza, pos_x, pos_y, qr_token)"
+                         " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                         (d.get("biblioteca_id"), *dati_spazio(d), secrets.token_urlsafe(12)))
+    except sqlite3.IntegrityError:
+        raise RegolaViolata("biblioteca inesistente o codice già usato in questa biblioteca", 409)
+    avvisa(d["biblioteca_id"])
+    return jsonify({"id": cur.lastrowid}), 201
+
+
+@app.put("/api/spazi/<int:sid>")
+def modifica_spazio(sid):
+    db = get_db(); richiedi_admin(db)
+    nuovo = dati_spazio(request.get_json(silent=True) or {})
+    vecchio = db.execute("SELECT * FROM spazi WHERE id = ?", (sid,)).fetchone()
+    if not vecchio:
+        raise RegolaViolata("spazio non trovato", 404)
+    if (vecchio["tipo"], vecchio["capienza"]) != (nuovo[1], nuovo[2]) and prenotazioni_future(db, "s.id = ?", sid):
+        raise RegolaViolata("ci sono prenotazioni attive: tipo e capienza non si possono cambiare", 409)
+    try:
+        db.execute("UPDATE spazi SET codice = ?, tipo = ?, capienza = ?, pos_x = ?, pos_y = ? WHERE id = ?", (*nuovo, sid))
+    except sqlite3.IntegrityError:
+        raise RegolaViolata("codice già usato in questa biblioteca", 409)
+    avvisa(vecchio["biblioteca_id"])
+    return jsonify({"ok": True})
+
+
+@app.delete("/api/spazi/<int:sid>")
+def elimina_spazio(sid):
+    db = get_db(); richiedi_admin(db)
+    s = db.execute("SELECT biblioteca_id FROM spazi WHERE id = ?", (sid,)).fetchone()
+    if not s:
+        raise RegolaViolata("spazio non trovato", 404)
+    if prenotazioni_future(db, "s.id = ?", sid):
+        raise RegolaViolata("ci sono prenotazioni attive: annullale prima di eliminare", 409)
+    db.execute("DELETE FROM spazi WHERE id = ?", (sid,))
+    avvisa(s["biblioteca_id"])
+    return jsonify({"ok": True})
+
+
+@app.post("/api/admin/import")
+def importa_csv():
+    """Importa biblioteche e spazi da un CSV. Tutto o niente: se una riga è sbagliata non si salva nulla."""
+    db = get_db(); richiedi_admin(db)
+    testo = (request.get_json(silent=True) or {}).get("csv", "").lstrip("\ufeff")
+    prima = testo.splitlines()[0] if testo.strip() else ""
+    righe = list(csv.DictReader(io.StringIO(testo), delimiter=";" if prima.count(";") > prima.count(",") else ","))
+    obbligatorie = {"biblioteca", "dipartimento", "codice", "tipo", "capienza"}
+    if not righe or not obbligatorie <= set(righe[0]):
+        raise RegolaViolata("file vuoto o colonne mancanti: servono " + ", ".join(sorted(obbligatorie)), 400)
+    esito, errori, toccate = {"biblioteche_nuove": 0, "spazi_nuovi": 0, "spazi_gia_presenti": 0}, [], set()
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        for n, r in enumerate(righe, start=2):          # la riga 1 è l'intestazione
+            try:
+                dati = dati_biblioteca({"nome": r.get("biblioteca"), "dipartimento": r.get("dipartimento"),
+                                        "indirizzo": r.get("indirizzo"), "apertura": r.get("apertura"), "chiusura": r.get("chiusura")})
+                spazio = dati_spazio(r)
+            except RegolaViolata as e:
+                errori.append(f"riga {n}: {e.messaggio}"); continue
+            b = db.execute("SELECT id FROM biblioteche WHERE nome = ? AND dipartimento = ?", dati[:2]).fetchone()
+            if b:
+                bid = b["id"]
+            else:
+                bid = db.execute("INSERT INTO biblioteche (nome, dipartimento, indirizzo, apertura, chiusura)"
+                                 " VALUES (?, ?, ?, ?, ?)", dati).lastrowid
+                esito["biblioteche_nuove"] += 1
+            if db.execute("SELECT 1 FROM spazi WHERE biblioteca_id = ? AND codice = ?", (bid, spazio[0])).fetchone():
+                esito["spazi_gia_presenti"] += 1
+            else:
+                db.execute("INSERT INTO spazi (biblioteca_id, codice, tipo, capienza, pos_x, pos_y, qr_token)"
+                           " VALUES (?, ?, ?, ?, ?, ?, ?)", (bid, *spazio, secrets.token_urlsafe(12)))
+                esito["spazi_nuovi"] += 1
+            toccate.add(bid)
+        if errori:
+            raise RegolaViolata("importazione annullata, correggi il file:\n" + "\n".join(errori[:20]), 400)
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    for bid in toccate:
+        avvisa(bid)
+    return jsonify(esito)
 
 
 if __name__ == "__main__":
