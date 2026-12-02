@@ -1,4 +1,4 @@
-"""Test automatico dello Step 2: python test_step2.py"""
+"""Test automatico dello Step 2: python test-step2.py"""
 import os
 import sqlite3
 import tempfile
@@ -9,7 +9,9 @@ import app as A
 
 A.init_db()
 db = sqlite3.connect(A.DB_PATH)
-db.execute("INSERT INTO biblioteche (nome, dipartimento, apertura, chiusura) VALUES ('Sci', 'Ing', '08:00', '22:00')")
+db.execute("INSERT INTO biblioteche (nome, indirizzo, apertura, chiusura) VALUES ('Sci', 'Via Test 1', '08:00', '22:00')")
+db.execute("INSERT INTO dipartimenti (nome) VALUES ('Ing')")
+db.execute("INSERT INTO biblioteche_dipartimenti (biblioteca_id, dipartimento_id) VALUES (1, 1)")
 db.execute("INSERT INTO spazi (biblioteca_id, codice, tipo, capienza, qr_token) VALUES (1, 'T1', 'tavolo', 4, 'q1')")
 db.execute("INSERT INTO spazi (biblioteca_id, codice, tipo, capienza, qr_token) VALUES (1, 'S1', 'saletta', 8, 'q2')")
 for n in range(1, 9):

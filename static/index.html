@@ -3,100 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Posti studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;700&display=swap" rel="stylesheet">
+  <title>Aule &amp; Tavoli</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="/">Posti studio</a>
-  <nav id="nav" hidden>
-    <button data-vista="prenota">Prenota</button>
-    <button data-vista="mie">Le mie prenotazioni</button>
-    <button data-vista="admin" hidden>Gestione</button>
-    <span id="chi"></span><button id="esci">Esci</button>
-  </nav>
-</header>
-<main>
-  <p id="msg" role="status"></p>
+  <header class="top">
+    <a class="logo" href="/">Aule &amp; Tavoli</a>
+    <nav id="nav" hidden>
+      <span id="chi"></span>
+      <button data-vista="prenota">Prenota</button>
+      <button data-vista="mie">Le mie prenotazioni</button>
+      <button data-vista="admin" hidden>Gestione</button>
+      <button id="esci">Esci</button>
+    </nav>
+  </header>
+  <main>
+    <p id="msg" role="alert"></p>
 
-  <section id="v-login" class="hero">
-    <div>
-      <h1>Un posto per studiare, senza girare per le sale.</h1>
-      <p>Scegli la biblioteca, guarda quali tavoli sono liberi nell'orario che ti serve e prenota da casa.</p>
-      <div class="accesso">
-        <p id="g-login" hidden><a class="btn" href="/login/google">Accedi con l'account universitario</a></p>
-        <p id="prova" hidden>Accesso di prova (solo sviluppo): <select id="utente"></select> <button id="entra">Entra</button></p>
+    <aside id="checkin-popup" class="checkin-popup" role="dialog" aria-live="polite" hidden>
+      <h4>Conferma presenza (Check-in)</h4>
+      <p id="checkin-testo"></p>
+      <div class="checkin-azioni">
+        <button id="checkin-conferma" type="button">Conferma check-in</button>
+        <button id="checkin-chiudi" type="button" class="chiaro">Più tardi</button>
       </div>
-    </div>
-    <div class="pianta" aria-hidden="true">
-      <div class="t libero"><b>T1</b>4 posti liberi</div>
-      <div class="t parziale"><b>T2</b>2 posti liberi</div>
-      <div class="t pieno"><b>T3</b>pieno</div>
-      <div class="t libero wide"><b>Saletta S1</b>8 posti, per gruppi</div>
-      <div class="t parziale"><b>T4</b>1 posto libero</div>
-    </div>
-    <ol class="passi">
-      <li>Scegli dipartimento e biblioteca</li>
-      <li>Imposta giorno e orario</li>
-      <li>Prenota il tavolo libero</li>
-    </ol>
-  </section>
+    </aside>
 
-  <section id="v-prenota" hidden>
-    <h2>Prenota un posto</h2>
-    <div class="filtri">
-      <label>Dipartimento <select id="dip"></select></label>
-      <label>Biblioteca <select id="bib"></select></label>
-      <label>Giorno <input type="date" id="giorno"></label>
-      <label>Dalle <input type="time" id="dalle"></label>
-      <label>Alle <input type="time" id="alle"></label>
-      <button id="cerca">Aggiorna</button>
-    </div>
-    <p id="orari"></p>
-    <p id="live" class="leg"></p>
-    <div id="mappa"></div>
-    <p class="leg">Verde: posti liberi. Giallo: in parte occupato. Rosa: pieno.</p>
-    <div id="conferma" hidden><span id="riepilogo"></span> <button id="prenota">Prenota 1 posto</button></div>
-  </section>
+    <section id="v-login">
+      <div class="hero">
+        <div>
+          <h1>Un posto per studiare, senza girare a vuoto.</h1>
+          <p>Controlla i posti liberi in tempo reale, prenota il tuo tavolo o la tua saletta e libera il posto se cambi programma.</p>
+          <div class="accesso">
+            <p id="g-login"><a class="btn" href="/login/google">Accedi con l'account universitario</a></p>
+            <p id="prova" hidden>
+              <label>Accesso di prova (solo sviluppo): <select id="utente"></select></label>
+              <button id="entra">Entra</button>
+            </p>
+          </div>
+        </div>
+        <div class="pianta" aria-hidden="true">
+          <div class="t libero"><b>T1</b>4/4 liberi</div>
+          <div class="t parziale"><b>T2</b>2/6 liberi</div>
+          <div class="t pieno"><b>T3</b>0/4 liberi</div>
+          <div class="t libero wide"><b>S1 · Saletta</b>8/8 liberi</div>
+          <div class="t parziale"><b>T4</b>1/4 liberi</div>
+          <ol class="passi"><li>Scansiona il QR</li><li>Scegli posto</li><li>Conferma</li></ol>
+        </div>
+      </div>
+    </section>
 
-  <section id="v-mie" hidden>
-    <h2>Le mie prenotazioni</h2>
-    <ul id="lista"></ul>
-  </section>
-  <section id="v-admin" hidden>
-    <h2>Gestione biblioteche</h2>
-    <div class="filtri">
-      <label>Biblioteca <select id="a-bib"></select></label>
-      <label>Nome <input id="a-nome"></label>
-      <label>Dipartimento <input id="a-dip"></label>
-      <label>Indirizzo <input id="a-ind"></label>
-      <label>Apertura <input type="time" id="a-ap"></label>
-      <label>Chiusura <input type="time" id="a-ch"></label>
-      <button id="a-salva-bib">Salva biblioteca</button>
-      <button id="a-elimina-bib" class="sec">Elimina</button>
-    </div>
-    <div id="a-spazi-box" hidden>
-      <h2>Tavoli e salette</h2>
-      <ul id="a-spazi"></ul>
+    <section id="v-prenota" hidden>
+      <h2>Prenota un posto</h2>
       <div class="filtri">
-        <label>Codice <input id="s-cod" size="6"></label>
-        <label>Tipo <select id="s-tipo"><option value="tavolo">Tavolo</option><option value="saletta">Saletta</option></select></label>
-        <label>Posti <input type="number" id="s-cap" min="1" max="50"></label>
-        <label>Colonna <input type="number" id="s-x" min="0" max="9"></label>
-        <label>Riga <input type="number" id="s-y" min="0" max="9"></label>
-        <button id="s-salva">Salva spazio</button>
-        <button id="s-nuovo" class="sec">Nuovo</button>
+        <label>Dipartimento <select id="dip"></select></label>
+        <label>Biblioteca <select id="bib"></select></label>
+        <label>Giorno <input id="giorno" type="date"></label>
+        <label>Dalle <input id="dalle" type="time"></label>
+        <label>Alle <input id="alle" type="time"></label>
+        <div class="azioni-riga">
+          <button id="cerca">Cerca</button>
+          <button id="qr-apri" type="button" class="chiaro">Scansiona QR biblioteca</button>
+        </div>
       </div>
-    </div>
-    <h2>Importa da file</h2>
-    <p>File CSV con le colonne: biblioteca, dipartimento, indirizzo, apertura, chiusura, codice, tipo, capienza, pos_x, pos_y.</p>
-    <input type="file" id="csv" accept=".csv"> <button id="csv-invia">Importa</button>
-    <pre id="csv-esito"></pre>
-  </section>
-</main>
-<script src="/static/app.js"></script>
+      <div id="qr-box" class="qr-pannello" hidden>
+        <p id="qr-stato">Inquadra il QR code della biblioteca oppure incolla/scrivi il link qui sotto.</p>
+        <video id="qr-video" playsinline muted hidden></video>
+        <div class="qr-manuale">
+          <label>Link o ID biblioteca <input id="qr-input" type="text" placeholder="es. ?bib=1 oppure 1"></label>
+          <button id="qr-usa" type="button">Apri biblioteca</button>
+          <button id="qr-chiudi" type="button" class="chiaro">Chiudi</button>
+        </div>
+      </div>
+      <p id="orari"></p>
+      <p id="live" class="leg" aria-live="polite"></p>
+      <p class="leg">Verde: libero · Giallo: posti parziali · Rosso: pieno. Clicca su uno spazio (tavolo singolo, gruppo su tavolo o saletta) per sceglierlo.</p>
+      <div id="mappa" role="group" aria-label="Piantina degli spazi"></div>
+      <div id="conferma" hidden>
+        <span id="riepilogo"></span>
+        <label>Posti / persone <input id="posti-richiesti" type="number" min="1" max="50" value="1"></label>
+        <button id="prenota">Conferma prenotazione</button>
+      </div>
+    </section>
+
+    <section id="v-mie" hidden>
+      <h2>Le mie prenotazioni</h2>
+      <ul id="lista"></ul>
+    </section>
+
+    <section id="v-admin" hidden>
+      <h2>Gestione biblioteche e prenotazioni</h2>
+      <p class="leg">Pannello amministrativo: aggiungi o modifica biblioteche, gestisci tavoli e salette, ottieni il QR code unico di ogni biblioteca, importa spazi da CSV e controlla le prenotazioni.</p>
+
+      <h3>Aggiungi o modifica biblioteca</h3>
+      <p class="leg">Lascia su <em>(nuova biblioteca)</em> per crearne una nuova, oppure scegli una biblioteca esistente per modificarla o eliminarla.</p>
+      <div class="filtri">
+        <label class="label-ampia">Biblioteca <select id="a-bib"></select></label>
+        <label>Nome <input id="a-nome" type="text" placeholder="es. Biblioteca Scientifica"></label>
+        <label>Dipartimenti (separa con |) <input id="a-dip" type="text" placeholder="es. Ingegneria | Fisica"></label>
+        <label>Indirizzo <input id="a-ind" type="text" placeholder="Via ..."></label>
+        <label>Apertura <input id="a-ap" type="time"></label>
+        <label>Chiusura <input id="a-ch" type="time"></label>
+        <div class="azioni-riga">
+          <button id="a-salva-bib">Salva biblioteca</button>
+          <button id="a-elimina-bib" class="sec" hidden>Elimina biblioteca</button>
+        </div>
+      </div>
+
+      <div id="a-spazi-box" hidden>
+        <h3>QR code unico della biblioteca</h3>
+        <p class="leg">Un solo QR code per tutta la biblioteca: quando gli studenti lo scannerizzano aprono la mappa con tutti i tavoli e scelgono il posto.</p>
+        <div id="a-bib-qr" class="qr-pannello"></div>
+
+        <h3>Tavoli e salette della biblioteca</h3>
+        <ul id="a-spazi"></ul>
+        <div class="filtri">
+          <label>Codice <input id="s-cod" type="text" placeholder="T1"></label>
+          <label>Tipo <select id="s-tipo"><option value="tavolo">tavolo</option><option value="saletta">saletta</option></select></label>
+          <label>Capienza <input id="s-cap" type="number" min="1" max="50"></label>
+          <label>Colonna <input id="s-x" type="number" min="0" max="20"></label>
+          <label>Riga <input id="s-y" type="number" min="0" max="20"></label>
+          <div class="azioni-riga">
+            <button id="s-salva">Salva spazio</button>
+            <button id="s-nuovo" type="button" class="chiaro">Nuovo</button>
+          </div>
+        </div>
+      </div>
+
+      <h3>Monitoraggio prenotazioni</h3>
+      <p class="leg">Qui puoi controllare chi ha prenotato, quale spazio occupa, la fascia oraria e lo stato della prenotazione.</p>
+      <div class="filtri">
+        <label>Biblioteca <select id="ap-bib"></select></label>
+        <label>Stato
+          <select id="ap-stato">
+            <option value="">tutti</option>
+            <option value="attiva">prenotata</option>
+            <option value="in_corso">in corso</option>
+            <option value="conclusa">conclusa</option>
+            <option value="annullata">annullata</option>
+            <option value="scaduta">scaduta</option>
+          </select>
+        </label>
+        <div class="azioni-riga">
+          <button id="ap-aggiorna" type="button" class="chiaro">Aggiorna elenco</button>
+        </div>
+      </div>
+      <ul id="a-prenotazioni"></ul>
+
+      <h3>Importa spazi da CSV</h3>
+      <p class="leg">Carica un file .csv con colonne: <code>biblioteca</code>, <code>dipartimenti</code> (o <code>dipartimento</code>), <code>indirizzo</code>, <code>apertura</code>, <code>chiusura</code>, <code>codice</code>, <code>tipo</code>, <code>capienza</code>, <code>pos_x</code>, <code>pos_y</code>.</p>
+      <div class="filtri">
+        <label>File CSV <input id="csv" type="file" accept=".csv,text/csv"></label>
+        <div class="azioni-riga">
+          <button id="csv-invia">Importa</button>
+        </div>
+      </div>
+      <p id="csv-esito"></p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="/static/app.js"></script>
 </body>
 </html>

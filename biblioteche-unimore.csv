@@ -1,0 +1,58 @@
+biblioteca;dipartimenti;indirizzo;apertura;chiusura;codice;tipo;capienza;pos_x;pos_y
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;T1;tavolo;4;0;0
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;T2;tavolo;4;1;0
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;T3;tavolo;4;2;0
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;T4;tavolo;4;0;1
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;T5;tavolo;6;1;1
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;T6;tavolo;6;2;1
+Biblioteca di Economia;Economia Marco Biagi;Viale Berengario 51, Modena;09:00;20:00;S1;saletta;8;0;2
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T1;tavolo;4;0;0
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T2;tavolo;4;1;0
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T3;tavolo;4;2;0
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T4;tavolo;4;0;1
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T5;tavolo;6;1;1
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T6;tavolo;6;2;1
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;T7;tavolo;6;0;2
+Biblioteca Giuridica;Giurisprudenza;Via Università 4, Modena;09:00;21:00;S1;saletta;8;1;2
+Biblioteca Umanistica;Studi Linguistici e Culturali;Largo Sant'Eufemia 1, Modena;09:00;17:30;T1;tavolo;4;0;0
+Biblioteca Umanistica;Studi Linguistici e Culturali;Largo Sant'Eufemia 1, Modena;09:00;17:30;T2;tavolo;4;1;0
+Biblioteca Umanistica;Studi Linguistici e Culturali;Largo Sant'Eufemia 1, Modena;09:00;17:30;T3;tavolo;4;2;0
+Biblioteca Umanistica;Studi Linguistici e Culturali;Largo Sant'Eufemia 1, Modena;09:00;17:30;T4;tavolo;6;0;1
+Biblioteca Umanistica;Studi Linguistici e Culturali;Largo Sant'Eufemia 1, Modena;09:00;17:30;T5;tavolo;6;1;1
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T1;tavolo;4;0;0
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T2;tavolo;4;1;0
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T3;tavolo;4;2;0
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T4;tavolo;4;0;1
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T5;tavolo;4;1;1
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T6;tavolo;4;2;1
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T7;tavolo;6;0;2
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T8;tavolo;6;1;2
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T9;tavolo;6;2;2
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;T10;tavolo;6;0;3
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;S1;saletta;8;1;3
+Biblioteca Scientifica Interdipartimentale (BSI);Scienze Fisiche, Informatiche e Matematiche|Scienze Chimiche e Geologiche|Scienze della Vita;Via Campi 213/C, Modena;08:45;21:00;S2;saletta;8;2;3
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;T1;tavolo;4;0;0
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;T2;tavolo;4;1;0
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;T3;tavolo;4;2;0
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;T4;tavolo;4;0;1
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;T5;tavolo;6;1;1
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;T6;tavolo;6;2;1
+Biblioteca di Ingegneria Enzo Ferrari;Ingegneria Enzo Ferrari;Via Vignolese 905/A, Modena;09:00;17:45;S1;saletta;8;0;2
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T1;tavolo;4;0;0
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T2;tavolo;4;1;0
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T3;tavolo;4;2;0
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T4;tavolo;4;0;1
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T5;tavolo;4;1;1
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T6;tavolo;6;2;1
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T7;tavolo;6;0;2
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;T8;tavolo;6;1;2
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;S1;saletta;8;2;2
+Biblioteca Interdipartimentale di Reggio Emilia;Comunicazione ed Economia|Educazione e Scienze Umane|Scienze e Metodi dell'Ingegneria|Scienze della Vita;Viale Allegri 9, Reggio Emilia;09:00;21:00;S2;saletta;8;0;3
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T1;tavolo;4;0;0
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T2;tavolo;4;1;0
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T3;tavolo;4;2;0
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T4;tavolo;4;0;1
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T5;tavolo;6;1;1
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T6;tavolo;6;2;1
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;T7;tavolo;6;0;2
+Biblioteca Medica;Scienze Biomediche, Metaboliche e Neuroscienze|Scienze Mediche e Chirurgiche Materno-Infantili e dell'Adulto|Chirurgico, Medico, Odontoiatrico e di Scienze Morfologiche (CHIMOMO);Largo del Pozzo 71, Modena;08:45;20:00;S1;saletta;8;1;2
