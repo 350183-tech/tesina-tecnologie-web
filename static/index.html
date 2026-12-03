@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aule &amp; Tavoli</title>
+  <title>Studio Spot · UniMoRe</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="/">Aule &amp; Tavoli</a>
+    <a class="logo" href="/">Studio Spot</a>
     <nav id="nav" hidden>
       <span id="chi"></span>
       <button data-vista="prenota">Prenota</button>
@@ -31,24 +31,24 @@
 
     <section id="v-login">
       <div class="hero">
-        <div>
-          <h1>Un posto per studiare, senza girare a vuoto.</h1>
-          <p>Controlla i posti liberi in tempo reale, prenota il tuo tavolo o la tua saletta e libera il posto se cambi programma.</p>
+        <div class="hero-testo">
+          <div class="brand-row">
+            <span class="brand-nome">Studio Spot</span>
+            <span class="eyebrow">Biblioteche · UniMoRe</span>
+          </div>
+          <h1>Il tuo angolo libero, subito.</h1>
+          <p class="lead">Scegli il tavolo o la saletta al volo, fai il check-in con il QR e goditi la sessione di studio senza girare a vuoto.</p>
           <div class="accesso">
             <p id="g-login"><a class="btn" href="/login/google">Accedi con l'account universitario</a></p>
-            <p id="prova" hidden>
+            <div id="prova" class="box-prova" hidden>
               <label>Accesso di prova (solo sviluppo): <select id="utente"></select></label>
               <button id="entra">Entra</button>
-            </p>
+            </div>
           </div>
         </div>
-        <div class="pianta" aria-hidden="true">
-          <div class="t libero"><b>T1</b>4/4 liberi</div>
-          <div class="t parziale"><b>T2</b>2/6 liberi</div>
-          <div class="t pieno"><b>T3</b>0/4 liberi</div>
-          <div class="t libero wide"><b>S1 · Saletta</b>8/8 liberi</div>
-          <div class="t parziale"><b>T4</b>1/4 liberi</div>
-          <ol class="passi"><li>Scansiona il QR</li><li>Scegli posto</li><li>Conferma</li></ol>
+        <div class="logo-card" aria-label="Università degli Studi di Modena e Reggio Emilia">
+          <img src="/static/logo-unimore.png" alt="Logo Università degli Studi di Modena e Reggio Emilia">
+          <span class="badge-campus">Modena · Reggio Emilia</span>
         </div>
       </div>
     </section>
@@ -118,7 +118,7 @@
         <h3>Tavoli e salette della biblioteca</h3>
         <ul id="a-spazi"></ul>
         <div class="filtri">
-          <label>Codice <input id="s-cod" type="text" placeholder="T1"></label>
+          <label>Codice / Nome <input id="s-cod" type="text" placeholder="es. T1 oppure Aquarium"></label>
           <label>Tipo <select id="s-tipo"><option value="tavolo">tavolo</option><option value="saletta">saletta</option></select></label>
           <label>Capienza <input id="s-cap" type="number" min="1" max="50"></label>
           <label>Colonna <input id="s-x" type="number" min="0" max="20"></label>
